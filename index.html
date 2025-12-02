@@ -1,0 +1,364 @@
+<!doctype html>
+<html class="no-js" lang="">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="description" content="">
+
+  <meta property="og:title" content="">
+  <meta property="og:type" content="">
+  <meta property="og:url" content="">
+  <meta property="og:image" content="">
+  <meta property="og:image:alt" content="">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+
+  <meta name="theme-color" content="#fafafa">
+  <title>Jeopardy Game</title>
+
+  <style>
+    :root {
+      --board-padding: 20px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #000000;
+      color: #fff;
+      margin: 0;
+      padding: var(--board-padding);
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      height: calc(100vh - calc(var(--board-padding) * 2));
+    }
+
+    .cell {
+      background: #071177;
+      color: #d59e4c;
+      padding: 5px;
+      text-align: center;
+      font-size: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell.incorrect {
+      font-size: 0;
+      transition: 0s;
+    }
+
+    .cell.incorrect:before {
+      background-image: url(img/img2.png);
+      width: 80px;
+      height: 80px;
+      display: block;
+      background-size: contain;
+      background-repeat: no-repeat;
+      content: '';
+
+    }
+
+    .subject {
+      background: #071177;
+      padding: 5px;
+      text-align: center;
+      font-size: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    .final-question {
+      background: #071177;
+      padding: 5px;
+      text-align: center;
+      font-size: 24px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      grid-column: 1 / -1;
+      color: #d59e4c;
+      text-transform: uppercase;
+      border: 2px solid #ffffff;
+    }
+
+    .cell:hover {
+      background: #2f3b76;
+    }
+
+
+    /* Popup */
+    .popup-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup {
+      background: #071177;;
+      color: #fff;
+      padding: 10px;
+      border-radius: 8px;
+      width: calc(100vw - (var(--board-padding) * 2));
+      height: calc(100vh - (var(--board-padding) * 2));
+      text-align: center;
+      font-size: 60px;
+      text-transform: uppercase;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .team-buttons {
+      display: flex;
+      align-items: center;
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      gap: 10px;
+      justify-content: space-between;
+      right: 30px;
+    }
+
+    button {
+      padding: 8px 15px;
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      background: #fff;
+      color: #000;
+
+    }
+
+    #clearStorage {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      width: 30px;
+      height: 30px;
+      padding: 5px;
+      border: none;
+      background: #fff;
+      opacity: 0.5;
+      transition: all ease 0.3s;
+    }
+
+    #clearStorage:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="board">
+  <div class=" subject">Kinas</div>
+  <div class=" subject">Maistas</div>
+  <div class=" subject">90's</div>
+  <div class=" subject">Popkultūra ir<br> internetas</div>
+  <div class=" subject">Ričardas</div>
+
+  <div class="cell" data-question="What is the capital of France?" data-answer="Paris">200</div>
+  <div class="cell" data-question="What planet is known as the Red Planet?" data-answer="Marsas">200</div>
+  <div class="cell" data-question="Who wrote 'Hamlet'?">200</div>
+  <div class="cell" data-question="What is H2O commonly known as?">200</div>
+  <div class="cell" data-question="What is the largest ocean?">200</div>
+
+
+  <div class="cell" data-question="Kas režisavo filmą Bulvarinis skaitalas ?">400</div>
+  <div class="cell" data-question="What planet is known as the Red Planet?">400</div>
+  <div class="cell" data-question="Who wrote 'Hamlet'?">400</div>
+  <div class="cell" data-question="What is H2O commonly known as?">400</div>
+  <div class="cell" data-question="Koks Ričardo mamos vardas?">400</div>
+
+  <div class="cell" data-question="What is the capital of France?">600</div>
+  <div class="cell" data-question="What planet is known as the Red Planet?">600</div>
+  <div class="cell" data-question="Who wrote 'Hamlet'?">600</div>
+  <div class="cell" data-question="What is H2O commonly known as?">600</div>
+  <div class="cell" data-question="What is the largest ocean?">600</div>
+
+  <div class="cell" data-question="What is the capital of France?">800</div>
+  <div class="cell" data-question="What planet is known as the Red Planet?">800</div>
+  <div class="cell" data-question="Who wrote 'Hamlet'?">800</div>
+  <div class="cell" data-question="What is H2O commonly known as?">800</div>
+  <div class="cell"
+       data-question="Tai mėgstamiausias cyberpunk stiliaus filmas sukurtas praėjusiame tūkstantmetyje, kvietęs sekti baltą triušį.">
+    800
+  </div>
+
+  <div class="cell" data-question="">1000</div>
+  <div class="cell" data-question="What planet is known as the Red Planet?">1000</div>
+  <div class="cell" data-question="Who wrote 'Hamlet'?">1000</div>
+  <div class="cell" data-question="What is H2O commonly known as?">1000</div>
+  <div class="cell" data-question="">1000</div>
+  <div class="final-question">Paskutinis klausimas</div>
+</div>
+<button id="clearStorage">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+     <path
+      d="M598.6 118.6C611.1 106.1 611.1 85.8 598.6 73.3C586.1 60.8 565.8 60.8 553.3 73.3L361.3 265.3L326.6 230.6C322.4 226.4 316.6 224 310.6 224C298.1 224 288 234.1 288 246.6L288 275.7L396.3 384L425.4 384C437.9 384 448 373.9 448 361.4C448 355.4 445.6 349.6 441.4 345.4L406.7 310.7L598.7 118.7zM373.1 417.4L254.6 298.9C211.9 295.2 169.4 310.6 138.8 341.2L130.8 349.2C108.5 371.5 96 401.7 96 433.2C96 440 103.1 444.4 109.2 441.4L160.3 415.9C165.3 413.4 169.8 420 165.7 423.8L39.3 537.4C34.7 541.6 32 547.6 32 553.9C32 566.1 41.9 576 54.1 576L227.4 576C266.2 576 303.3 560.6 330.8 533.2C361.4 502.6 376.7 460.1 373.1 417.4z"/>
+  </svg>
+</button>
+
+<div class="popup-bg" id="popupBg">
+  <div class="popup">
+    <p id="popupQuestion"></p>
+    <div id="popupAnswer" style="display: none; font-size: 30px; margin-top: 20px;"></div> <!-- Answer Section -->
+
+    <div class="team-buttons">
+      <button onclick="closePopup()">X</button>
+      <button class="incorrect-btn">Fail</button>
+      <button id="revealAnswerBtn">Atsakymas</button>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+  window.addEventListener('load', () => {
+    let teams = sessionStorage.getItem('teamCount');
+
+    while (!teams) {
+      let input = prompt("Kiek komandų žaidžia? (Įveskite teigiamą skaičių)");
+
+      if (input !== null && !isNaN(input) && Number(input) > 0) {
+        teams = Number(input);
+        sessionStorage.setItem('teamCount', teams);
+        alert(`Žaidžia: ${teams} komandos`);
+        location.reload();
+      } else {
+        alert("Įvesti tinkamą skaičių!");
+      }
+    }
+
+    const numberOfTeams = Number(teams);
+    console.log("Komandų skaičius:", numberOfTeams);
+  });
+  const numberOfTeams = Number(sessionStorage.getItem('teamCount'));
+  const teamColors = ["#e74c3c", "#27ae60", "#f1c40f", "#3498db", "#9b59b6"];
+
+
+  const cells = document.querySelectorAll('.cell');
+  const popupBg = document.getElementById('popupBg');
+  const popupQuestion = document.getElementById('popupQuestion');
+  const popup = document.querySelector('.popup');
+  const clearBtn = document.getElementById('clearStorage');
+  const teamContainer = document.querySelector('.team-buttons');
+  const incorrectBtn = document.querySelector('.incorrect-btn');
+  let currentCell = null;
+
+
+
+
+  // sessionStorage
+  cells.forEach((cell, index) => {
+    const data = sessionStorage.getItem(`cell_${index}`);
+    if (data) {
+      const parsed = JSON.parse(data);
+      if (parsed.color) cell.style.background = parsed.color;
+      if (parsed.incorrect) cell.classList.add('incorrect');
+    }
+  });
+
+
+  for (let i = 0; i < numberOfTeams; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = `Team ${i + 1}`;
+    btn.style.background = teamColors[i];
+    btn.onclick = () => {
+      if (currentCell) {
+        currentCell.classList.remove('incorrect');
+        currentCell.style.background = teamColors[i];
+        const cellId = Array.from(cells).indexOf(currentCell);
+        sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({team: i + 1, color: teamColors[i]}));
+      }
+      closePopup();
+    };
+    teamContainer.appendChild(btn);
+  }
+
+
+  incorrectBtn.onclick = () => {
+    if (currentCell) {
+      currentCell.classList.add('incorrect');
+      const cellId = Array.from(cells).indexOf(currentCell);
+      sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({incorrect: true}));
+    }
+    closePopup();
+  };
+
+
+  popup.appendChild(teamContainer);
+
+
+  cells.forEach(cell => {
+    cell.addEventListener('click', () => {
+      currentCell = cell;
+      popupQuestion.textContent = cell.getAttribute('data-question');
+      popupBg.style.display = 'flex';
+    });
+  });
+  clearBtn.addEventListener('click', () => {
+    if (confirm("Ar tikrai trinti naršyklės atmintį?")) {
+      sessionStorage.clear();
+      cells.forEach(cell => {
+        cell.style.background = '#1f2b56';
+        cell.classList.remove('incorrect');
+      });
+    }
+  });
+  document.getElementById('revealAnswerBtn').addEventListener('click', () => {
+    if (currentCell) {
+      const answer = currentCell.getAttribute('data-answer');
+      document.getElementById('popupQuestion').style.display = 'none';
+      document.getElementById('popupAnswer').style.display = 'block';
+      document.getElementById('popupAnswer').textContent = answer;
+    }
+  });
+
+  cells.forEach(cell => {
+    cell.addEventListener('click', () => {
+      currentCell = cell;
+      const question = cell.getAttribute('data-question');
+      popupQuestion.textContent = question;
+      document.getElementById('popupAnswer').style.display = 'none';
+      popupBg.style.display = 'flex';
+    });
+  });
+
+  function closePopup() {
+    popupBg.style.display = 'none';
+    document.getElementById('popupQuestion').style.display = 'block';
+  }
+</script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>
