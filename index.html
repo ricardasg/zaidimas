@@ -71,7 +71,9 @@
       content: '';
 
     }
-
+#popupQuestion{
+  font-size: 60px;
+}
     .subject {
       background: #071177;
       padding: 5px;
@@ -171,6 +173,16 @@
     #clearStorage:hover {
       opacity: 1;
     }
+    .buttonsListing{
+flex-direction: column;
+    }
+    .buttonsListing > *{
+      flex: 100%;
+    }
+
+    /*.buttonsListing > *.team-label{*/
+    /*  flex: 1 1 100%;*/
+    /*}*/
   </style>
 </head>
 
@@ -183,40 +195,40 @@
   <div class=" subject">Popkultūra ir<br> internetas</div>
   <div class=" subject">Ričardas</div>
 
-  <div class="cell" data-question="What is the capital of France?" data-answer="Paris">200</div>
-  <div class="cell" data-question="What planet is known as the Red Planet?" data-answer="Marsas">200</div>
-  <div class="cell" data-question="Who wrote 'Hamlet'?">200</div>
-  <div class="cell" data-question="What is H2O commonly known as?">200</div>
-  <div class="cell" data-question="What is the largest ocean?">200</div>
+  <div class="cell" data-question="Kas sukūrė muziką filmui Tarp žvaigždžių?" data-answer="Hansas Zimmeris">200</div>
+  <div class="cell" data-question="Koks maisto produktas laikomas negendančiu?" data-answer="Medus">200</div>
+  <div class="cell" data-question="Koks 90-ųjų žaidimas garsėjo fraze „Finish him!“?" data-answer="Žudbūtinis mūšis (Mortal Kombat)">200</div>
+  <div class="cell" data-question="Koks superherojus yra žinomas kaip 'Tamsos riteris'?" data-answer="Betmenas">200</div>
+  <div class="cell" data-question="Kada gimė Ričardas?" data-answer="1989 m. gruodžio 5 d">200</div>
 
 
-  <div class="cell" data-question="Kas režisavo filmą Bulvarinis skaitalas ?">400</div>
-  <div class="cell" data-question="What planet is known as the Red Planet?">400</div>
-  <div class="cell" data-question="Who wrote 'Hamlet'?">400</div>
-  <div class="cell" data-question="What is H2O commonly known as?">400</div>
-  <div class="cell" data-question="Koks Ričardo mamos vardas?">400</div>
+  <div class="cell" data-question="Kas režisavo filmą Bulvarinis skaitalas ?" data-answer="Quentin Tarantino">400</div>
+  <div class="cell" data-question="Koks yra populiariausias gėrimas po vandens ?" data-answer="Arbata">400</div>
+  <div class="cell" data-question="Koks mubilus telefonas tapo populiarus dėl žaidimo 'Snake 2'" data-answer="Nokia 3310">400</div>
+  <div class="cell" data-question="Kas yra 'K-pop' ir iš kurios šalies jis kilęs?" data-answer="'K-pop' yra pietų korėjiečių populiarioji muzika, kilusi iš Pietų Korėjos.">400</div>
+  <div class="cell" data-question="Kokioje šalyje Ričardas atliko Erasmusą?" data-answer="Vengrijoje">400</div>
 
-  <div class="cell" data-question="What is the capital of France?">600</div>
-  <div class="cell" data-question="What planet is known as the Red Planet?">600</div>
-  <div class="cell" data-question="Who wrote 'Hamlet'?">600</div>
-  <div class="cell" data-question="What is H2O commonly known as?">600</div>
-  <div class="cell" data-question="What is the largest ocean?">600</div>
+  <div class="cell" data-question="Koks pirmasis animacinis filmas laimėjęs oskarą už geriausią animacinį filmą ?" data-answer="Šrekas">600</div>
+  <div class="cell" data-question="Kaip vadinasi aštriausias pipiras?" data-answer="Pepper X. ">600</div>
+  <div class="cell" data-question="Kuri pop grupė iš Jungtinės Karalystės užvaldė muzikos pasaulį 1996–1998 m.? " data-answer="Spice Girls">600</div>
+  <div class="cell" data-question="Iš kokio filmo yra paimtas meme dažnai naudojantis tekstą 'One does not simply…'?" data-answer="Žiedų valdovas. Žiedo brolija">600</div>
+  <div class="cell" data-question="Kelintais metais Ričardas persikraustė gyventi į Vilnių?" data-answer="2018 m.">600</div>
 
-  <div class="cell" data-question="What is the capital of France?">800</div>
-  <div class="cell" data-question="What planet is known as the Red Planet?">800</div>
-  <div class="cell" data-question="Who wrote 'Hamlet'?">800</div>
-  <div class="cell" data-question="What is H2O commonly known as?">800</div>
+  <div class="cell" data-question="Kokiame filme buvo ištarta daugiausiai keiksmažodžių?" data-answer="Volstryto viltas" >800</div>
+  <div class="cell" data-question="Kokia uoga yra laikoma vaisius, nors iš botaninės pusės ji neatitinka vaisiaus apibrėžimo?" data-answer="Braškė">800</div>
+  <div class="cell" data-question="Kuri popmuzikos žvaigždė buvo vadinama „Pop karaliene“ 90-aisiais?" data-answer="Madona">800</div>
+  <div class="cell" data-question="Kuris socialinis tinklas pirmasis pasiekė 1 mlrd. vartotojų?" data-answer="Facebook">800</div>
   <div class="cell"
-       data-question="Tai mėgstamiausias cyberpunk stiliaus filmas sukurtas praėjusiame tūkstantmetyje, kvietęs sekti baltą triušį.">
+       data-question="Tai mėgstamiausias cyberpunk stiliaus filmas sukurtas praėjusiame tūkstantmetyje, kvietęs sekti baltą triušį." data-answer="The Matrix">
     800
   </div>
 
-  <div class="cell" data-question="">1000</div>
-  <div class="cell" data-question="What planet is known as the Red Planet?">1000</div>
-  <div class="cell" data-question="Who wrote 'Hamlet'?">1000</div>
-  <div class="cell" data-question="What is H2O commonly known as?">1000</div>
-  <div class="cell" data-question="">1000</div>
-  <div class="final-question">Paskutinis klausimas</div>
+  <div class="cell" data-question="Daugiausiai oskarų yra laimėję 3 filmai, pasakykit bent vieną." data-answer="Titanikas, Benas Huras, Žiedų valdovas.Karaliaus sugrįžimas.">1000</div>
+  <div class="cell" data-question="Kokia daržovė buvo naudojama kaip valiuta senovės egipte?" data-answer="Svogūnai">1000</div>
+  <div class="cell" data-question="Koks personažas iš 90-ųjų filmuko turėjo sesę vardu Dee Dee?" data-answer="Deksteris iš Deksterio laboratorijos">1000</div>
+  <div class="cell" data-question="Kada Lietuvoje atsirado internetas?" data-answer="1991 m. spalio 10 d.">1000</div>
+  <div class="cell" data-question="Kokie yra Ričardo tėvų vardai?" data-answer="Elena ir Vitalijus">1000</div>
+<!--  <div class="final-question" data-question="Kokie yra Ričardo tevų vardai ?" data-answer="">Paskutinis klausimas</div>-->
 </div>
 <button id="clearStorage">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
@@ -228,11 +240,10 @@
 <div class="popup-bg" id="popupBg">
   <div class="popup">
     <p id="popupQuestion"></p>
-    <div id="popupAnswer" style="display: none; font-size: 30px; margin-top: 20px;"></div> <!-- Answer Section -->
+    <div id="popupAnswer" style="display: none; "></div> <!-- Answer Section -->
 
     <div class="team-buttons">
       <button onclick="closePopup()">X</button>
-      <button class="incorrect-btn">Fail</button>
       <button id="revealAnswerBtn">Atsakymas</button>
     </div>
 
@@ -242,6 +253,18 @@
 
 <script>
   window.addEventListener('load', () => {
+    cells.forEach((cell, index) => {
+      const saved = sessionStorage.getItem(`cell_${index}`);
+      if (!saved) return;
+
+      const data = JSON.parse(saved);
+
+      cell.style.background = data.color;
+
+      if (data.incorrect) {
+        cell.classList.add('incorrect');
+      }
+    });
     let teams = sessionStorage.getItem('teamCount');
 
     while (!teams) {
@@ -270,49 +293,152 @@
   const popup = document.querySelector('.popup');
   const clearBtn = document.getElementById('clearStorage');
   const teamContainer = document.querySelector('.team-buttons');
-  const incorrectBtn = document.querySelector('.incorrect-btn');
   let currentCell = null;
 
 
-
-
-  // sessionStorage
-  cells.forEach((cell, index) => {
-    const data = sessionStorage.getItem(`cell_${index}`);
-    if (data) {
-      const parsed = JSON.parse(data);
-      if (parsed.color) cell.style.background = parsed.color;
-      if (parsed.incorrect) cell.classList.add('incorrect');
+  // Initialize teams in sessionStorage if not already
+  for (let i = 1; i <= numberOfTeams; i++) {
+    if (!sessionStorage.getItem(`team_${i}`)) {
+      sessionStorage.setItem(`team_${i}`, JSON.stringify({points: 0}));
     }
-  });
-
-
-  for (let i = 0; i < numberOfTeams; i++) {
-    const btn = document.createElement('button');
-    btn.textContent = `Team ${i + 1}`;
-    btn.style.background = teamColors[i];
-    btn.onclick = () => {
-      if (currentCell) {
-        currentCell.classList.remove('incorrect');
-        currentCell.style.background = teamColors[i];
-        const cellId = Array.from(cells).indexOf(currentCell);
-        sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({team: i + 1, color: teamColors[i]}));
-      }
-      closePopup();
-    };
-    teamContainer.appendChild(btn);
   }
 
+  // Helpers
+  function getTeamPoints(teamId) {
+    return JSON.parse(sessionStorage.getItem(`team_${teamId}`)).points;
+  }
 
-  incorrectBtn.onclick = () => {
-    if (currentCell) {
-      currentCell.classList.add('incorrect');
-      const cellId = Array.from(cells).indexOf(currentCell);
-      sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({incorrect: true}));
+  function updateTeamPoints(teamId, points) {
+    sessionStorage.setItem(`team_${teamId}`, JSON.stringify({points}));
+  }
+
+  function refreshTeamButtons() {
+    for (let i = 0; i < numberOfTeams; i++) {
+      const btnLabel = document.getElementById(`teamLabel_${i + 1}`);
+      if (btnLabel) {
+        btnLabel.textContent = `  ${getTeamPoints(i + 1)} : Taškų`;
+      }
     }
-    closePopup();
-  };
+  }
 
+  // Create buttons for each team
+  for (let i = 0; i < numberOfTeams; i++) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'buttonsListing';
+    wrapper.style.display = 'flex';
+    wrapper.style.marginBottom = '5px';
+
+
+    const teamLabel = document.createElement('button');
+    teamLabel.id = `teamLabel_${i + 1}`;
+    teamLabel.classList.add('team-label');
+    teamLabel.textContent = `${getTeamPoints(i + 1)} : Taškų`;
+    teamLabel.style.flex = '1';
+    teamLabel.style.background = teamColors[i];
+    teamLabel.style.color = '#fff';
+    teamLabel.style.border = 'none';
+    teamLabel.style.padding = '8px';
+    teamLabel.style.cursor = 'default';
+    wrapper.appendChild(teamLabel);
+
+    // Correct button
+    const correctBtn = document.createElement('button');
+    correctBtn.id = `teamCorrect_${i + 1}`;
+    correctBtn.classList.add('team-correct');
+    correctBtn.innerHTML = '✅';
+    correctBtn.style.background = '#fff';
+    // correctBtn.style.color = '#fff';
+    correctBtn.style.border = 'none';
+    correctBtn.style.padding = '8px';
+    correctBtn.style.marginLeft = '5px';
+    correctBtn.style.cursor = 'pointer';
+
+    correctBtn.onclick = () => {
+      if (!currentCell) return;
+
+      // Do nothing if already marked correct
+      if (currentCell.classList.contains('correct-assigned')) {
+        closePopup();
+        return;
+      }
+
+      const points = Number(currentCell.textContent);
+      const teamId = i + 1;
+
+      const newTotal = getTeamPoints(teamId) + points;
+      updateTeamPoints(teamId, newTotal);
+
+      currentCell.dataset.team = teamId;
+      currentCell.dataset.points = points;
+      currentCell.style.background = teamColors[teamId - 1];
+      currentCell.classList.add('correct-assigned');
+      currentCell.classList.remove('incorrect-assigned');
+      currentCell.classList.remove('incorrect');
+
+      refreshTeamButtons();
+
+      const cellId = Array.from(cells).indexOf(currentCell);
+      sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({
+        team: teamId,
+        color: teamColors[teamId - 1],
+        points: points,
+        incorrect: false
+      }));
+
+      closePopup();
+    };
+    wrapper.appendChild(correctBtn);
+
+    // Incorrect button
+    const incorrectBtn = document.createElement('button');
+    incorrectBtn.id = `teamIncorrect_${i + 1}`;
+    incorrectBtn.classList.add('team-incorrect');
+    incorrectBtn.innerHTML = '❌';
+    incorrectBtn.style.background = '#fff';
+    // incorrectBtn.style.color = '#fff';
+    incorrectBtn.style.border = 'none';
+    incorrectBtn.style.padding = '8px';
+    incorrectBtn.style.marginLeft = '5px';
+    incorrectBtn.style.cursor = 'pointer';
+
+    incorrectBtn.onclick = () => {
+      if (!currentCell) return;
+
+      if (currentCell.classList.contains('incorrect-assigned')) {
+        closePopup();
+        return;
+      }
+
+      const points = Number(currentCell.textContent);
+      const teamId = i + 1;
+
+      const newTotal = getTeamPoints(teamId) - points;
+      updateTeamPoints(teamId, newTotal);
+
+      currentCell.dataset.team = teamId;
+      currentCell.dataset.points = points;
+      currentCell.dataset.incorrect = 'true';
+      currentCell.style.background = teamColors[teamId - 1];
+      currentCell.classList.add('incorrect');
+      currentCell.classList.add('incorrect-assigned');
+      currentCell.classList.remove('correct-assigned');
+
+      refreshTeamButtons();
+
+      const cellId = Array.from(cells).indexOf(currentCell);
+      sessionStorage.setItem(`cell_${cellId}`, JSON.stringify({
+        team: teamId,
+        color: teamColors[teamId - 1],
+        points: points,
+        incorrect: true
+      }));
+
+      closePopup();
+    };
+    wrapper.appendChild(incorrectBtn);
+
+    teamContainer.appendChild(wrapper);
+  }
 
   popup.appendChild(teamContainer);
 
